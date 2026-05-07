@@ -13,6 +13,8 @@ import plotly.express as px
 from datetime import datetime
 import numpy as np
 from utils.data_processing import *
+from utils.data_cleaner import DataCleaner
+from utils.data_visualization import DataVisualizer
 
 # Page configuration - MUST BE THE FIRST STREAMLIT COMMAND
 st.set_page_config(
@@ -58,6 +60,18 @@ st.markdown(
         border-radius: 0.5rem;
         margin-bottom: 1rem;
     }
+    .stButton > button {
+        background-color: #1E88E5;
+        color: white;
+        border-radius: 5px;
+        border: none;
+        padding: 0.5rem 1rem;
+        font-weight: bold;
+    }
+    .stButton > button:hover {
+        background-color: #1565C0;
+        color: white;
+    }
     </style>
 """,
     unsafe_allow_html=True,
@@ -77,6 +91,8 @@ def init_session_state():
         st.session_state.cleaning_history = []
     if "last_file_hash" not in st.session_state:
         st.session_state.last_file_hash = None
+    if "chart_history" not in st.session_state:
+        st.session_state.chart_history = []
 
 
 # Sidebar navigation
@@ -111,6 +127,19 @@ def sidebar_navigation():
             st.markdown(f"- Columns: {st.session_state.df.shape[1]}")
             if hasattr(st.session_state, "file_name"):
                 st.markdown(f"- File: `{st.session_state.file_name}`")
+
+            # Data quality indicator
+            missing_pct = (
+                st.session_state.df.isnull().sum().sum()
+                / (st.session_state.df.shape[0] * st.session_state.df.shape[1])
+                * 100
+            )
+            if missing_pct == 0:
+                st.success("✅ Data Quality: Excellent")
+            elif missing_pct < 5:
+                st.info("📊 Data Quality: Good")
+            else:
+                st.warning("⚠️ Data Quality: Needs cleaning")
 
         st.markdown("---")
         st.markdown("### ℹ️ Info")
@@ -165,7 +194,7 @@ def home_page():
     with col2:
         st.markdown("### 📈 Visualization & Analytics")
         st.markdown("""
-        - ✅ **Interactive Charts** - Plotly visualizations
+        - ✅ **Interactive Charts** - 15+ Plotly visualizations
         - ✅ **Statistical Analysis** - Descriptive statistics
         - ✅ **Correlation Analysis** - Feature relationships
         - ✅ **Data Quality Reports** - Automated insights
@@ -201,23 +230,23 @@ def home_page():
            - Wait for automatic preview and validation
         
         2. **Explore your data**
-           - Navigate to **Data Explorer** (Coming soon)
+           - Navigate to **Data Explorer**
            - View data structure and statistics
-           - Check for missing values
+           - Search and filter your data
         
         3. **Clean your data**
-           - Go to **Data Cleaner** (Coming soon)
+           - Go to **Data Cleaner**
            - Handle missing values
            - Remove duplicates
            - Filter and transform data
         
         4. **Visualize insights**
-           - Navigate to **Visualizations** (Coming soon)
-           - Create interactive charts
-           - Explore relationships
+           - Navigate to **Visualizations**
+           - Choose from 15+ chart types
+           - Create interactive visualizations
         
         5. **Get statistics**
-           - Go to **Statistics** (Coming soon)
+           - Go to **Statistics**
            - View statistical summaries
            - Correlation analysis
         
@@ -225,4 +254,30 @@ def home_page():
         - 💡 Your data is stored in session memory only (not saved to disk)
         - 💡 Use the reset button to revert to original data
         - 💡 Export cleaned data at any time
+        - 💡 Charts can be downloaded as PNG/SVG/PDF
         """)
+
+    # Example datasets
+    with st.expander("📚 Sample Datasets"):
+        st.markdown("""
+        ### Try these example datasets:
+        
+        **Iris Dataset** - Classic flower classification
+        - 150 rows, 5 columns
+        - Features: sepal_length, sepal_width, petal_length, petal_width
+        - Target: species
+        
+        **Titanic Dataset** - Passenger survival data
+        - 891 rows, 12 columns
+        - Features: age, sex, fare, class
+        - Target: survived
+        
+        **Sales Data** - E-commerce transactions
+        - Date, product, category, sales, quantity
+        
+        ### CSV Format Example:
+        ```csv
+        name,age,salary,department
+        John Doe,30,50000,Sales
+        Jane Smith,35,60000,Marketing
+        Bob Johnson,28,45000,Engineering """)

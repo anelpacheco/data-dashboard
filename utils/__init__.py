@@ -2,6 +2,7 @@
 
 from utils.data_processing import *
 from utils.data_cleaner import DataCleaner
+from utils.data_visualization import DataVisualizer
 
 __all__ = [
     "load_csv_file",
@@ -12,4 +13,5 @@ __all__ = [
     "validate_data_quality",
     "generate_file_hash",
     "DataCleaner",
+    "DataVisualizer",
 ]
