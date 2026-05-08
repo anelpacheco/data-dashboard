@@ -3,6 +3,18 @@
 from utils.data_processing import *
 from utils.data_cleaner import DataCleaner
 from utils.data_visualization import DataVisualizer
+from utils.interactivity import (
+    InteractiveDashboard,
+    SessionStateManager,
+    create_animated_transition,
+    create_dynamic_dashboard,
+)
+from utils.advanced_stats import (
+    AdvancedStatistics,
+    create_regression_plot,
+    create_pca_scatter,
+    create_forecast_plot,
+)
 
 __all__ = [
     "load_csv_file",
@@ -14,4 +26,12 @@ __all__ = [
     "generate_file_hash",
     "DataCleaner",
     "DataVisualizer",
+    "InteractiveDashboard",
+    "SessionStateManager",
+    "create_animated_transition",
+    "create_dynamic_dashboard",
+    "AdvancedStatistics",
+    "create_regression_plot",
+    "create_pca_scatter",
+    "create_forecast_plot",
 ]

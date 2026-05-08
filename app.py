@@ -15,6 +15,18 @@ import numpy as np
 from utils.data_processing import *
 from utils.data_cleaner import DataCleaner
 from utils.data_visualization import DataVisualizer
+from utils.interactivity import (
+    InteractiveDashboard,
+    SessionStateManager,
+    create_animated_transition,
+    create_dynamic_dashboard,
+)
+from utils.advanced_stats import (
+    AdvancedStatistics,
+    create_regression_plot,
+    create_pca_scatter,
+    create_forecast_plot,
+)
 
 # Page configuration - MUST BE THE FIRST STREAMLIT COMMAND
 st.set_page_config(
@@ -113,6 +125,7 @@ def sidebar_navigation():
                 "🔍 Data Explorer",
                 "🧹 Data Cleaner",
                 "📈 Visualizations",
+                "🎮 Interactive Dashboard",
                 "📊 Statistics",
             ],
             index=0,
@@ -145,6 +158,12 @@ def sidebar_navigation():
         st.markdown("### ℹ️ Info")
         st.markdown("Version: 1.0.0")
         st.markdown(f"Last updated: {datetime.now().strftime('%Y-%m-%d')}")
+
+        # Show active filters badge
+        if "saved_filters" in st.session_state and st.session_state.saved_filters:
+            st.markdown("---")
+            st.markdown("### 🔍 Active Filters")
+            st.markdown(f"**{len(st.session_state.saved_filters)}** filter(s) active")
 
         return page
 
@@ -195,9 +214,9 @@ def home_page():
         st.markdown("### 📈 Visualization & Analytics")
         st.markdown("""
         - ✅ **Interactive Charts** - 15+ Plotly visualizations
-        - ✅ **Statistical Analysis** - Descriptive statistics
+        - ✅ **Statistical Analysis** - Hypothesis testing, regression, PCA
         - ✅ **Correlation Analysis** - Feature relationships
-        - ✅ **Data Quality Reports** - Automated insights
+        - ✅ **Time Series Forecasting** - Trend prediction
         """)
 
     st.markdown("---")
@@ -245,16 +264,23 @@ def home_page():
            - Choose from 15+ chart types
            - Create interactive visualizations
         
-        5. **Get statistics**
+        5. **Interactive Analysis**
+           - Go to **Interactive Dashboard**
+           - Use dynamic filters
+           - Explore what-if scenarios
+        
+        6. **Advanced Statistics**
            - Go to **Statistics**
-           - View statistical summaries
-           - Correlation analysis
+           - Run hypothesis tests
+           - Perform regression analysis
+           - Generate forecasts
         
         ### Tips
         - 💡 Your data is stored in session memory only (not saved to disk)
         - 💡 Use the reset button to revert to original data
         - 💡 Export cleaned data at any time
         - 💡 Charts can be downloaded as PNG/SVG/PDF
+        - 💡 Filters persist across pages using session state
         """)
 
     # Example datasets
@@ -280,4 +306,4 @@ def home_page():
         name,age,salary,department
         John Doe,30,50000,Sales
         Jane Smith,35,60000,Marketing
-        Bob Johnson,28,45000,Engineering """)
+        Bob Johnson,28,45000,Engineering""")
